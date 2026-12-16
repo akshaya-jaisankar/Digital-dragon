@@ -1,0 +1,286 @@
+
+.dd-admin {
+    display: flex;
+    min-height: 100vh;
+    background: #f5f5f5;
+    color: #242424;
+    font-family: Arial, sans-serif;
+    margin: -20px;
+}
+
+.dd-sidebar {
+    width: 255px;
+    background: #111111;
+    color: white;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.dd-brand {
+    padding: 10px 5px 30px;
+    border-bottom: 1px solid #333;
+}
+
+.dd-brand h2 {
+    color: white;
+    font-size: 21px;
+    letter-spacing: 1px;
+}
+
+.dd-brand span {
+    color: #d4af37;
+}
+
+.dd-brand small {
+    color: #aaa;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.dd-menu-title {
+    color: #999;
+    font-size: 11px;
+    margin-top: 30px;
+}
+
+.dd-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.dd-navigation a {
+    color: #ddd;
+    text-decoration: none;
+    padding: 13px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.dd-navigation a:hover,
+.dd-navigation a.active {
+    background: #29251b;
+    color: #e0bd58;
+}
+
+.dd-sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #333;
+    padding-top: 20px;
+}
+
+.dd-sidebar-bottom p {
+    color: #d4af37;
+    font-size: 10px;
+}
+
+.dd-sidebar-bottom a {
+    display: block;
+    color: #ddd;
+    margin-top: 15px;
+}
+
+.dd-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.dd-topbar {
+    background: white;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+}
+
+.dd-topbar h2 {
+    margin: 0;
+}
+
+.dd-topbar p {
+    color: #888;
+    font-size: 12px;
+}
+
+.dd-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 11px;
+}
+
+.dd-avatar {
+    background: #d4af37;
+    color: #111;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.dd-content {
+    padding: 30px;
+}
+
+.dd-welcome {
+    background: #171717;
+    color: white;
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.dd-welcome h2 {
+    color: #d4af37;
+}
+
+.dd-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.dd-stat-card,
+.dd-panel {
+    background: white;
+    padding: 22px;
+    border-radius: 9px;
+    border: 1px solid #eee;
+}
+
+.dd-stat-card p {
+    color: #777;
+    font-size: 13px;
+}
+
+.dd-stat-card h2 {
+    font-size: 30px;
+    color: #b28c27;
+}
+
+.dd-quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.dd-admin button {
+    background: #171717;
+    color: #e0bd58;
+    border: 1px solid #d4af37;
+    border-radius: 5px;
+    padding: 12px 18px;
+    cursor: pointer;
+}
+
+.dd-admin button:hover {
+    background: #d4af37;
+    color: #111;
+}
+
+.dd-page {
+    display: none;
+}
+
+.dd-page.active {
+    display: block;
+}
+
+.dd-admin form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.dd-admin input,
+.dd-admin select,
+.dd-admin textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box;
+    background: white;
+}
+
+.dd-admin textarea {
+    min-height: 90px;
+}
+
+.dd-admin form button {
+    grid-column: 1 / -1;
+}
+
+.dd-admin label {
+    font-size: 13px;
+    align-self: center;
+}
+
+.dd-table-wrap {
+    overflow-x: auto;
+}
+
+.dd-admin table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.dd-admin th,
+.dd-admin td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+.dd-admin th {
+    background: #171717;
+    color: #e0bd58;
+}
+
+@media (max-width: 850px) {
+
+    .dd-admin {
+        flex-direction: column;
+    }
+
+    .dd-sidebar {
+        width: auto;
+    }
+
+    .dd-navigation {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dd-stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+
+    .dd-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dd-admin form {
+        grid-template-columns: 1fr;
+    }
+
+    .dd-topbar {
+        padding: 15px;
+    }
+
+    .dd-content {
+        padding: 15px;
+    }
+}
