@@ -1,0 +1,341 @@
+
+<?php
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+function dd_admin_dashboard_shortcode() {
+
+    if (!current_user_can('manage_options')) {
+        return '<p>You are not authorized to view this dashboard.</p>';
+    }
+
+    ob_start();
+    ?>
+
+    <div class="dd-admin">
+
+        <aside class="dd-sidebar">
+
+            <div class="dd-brand">
+                <h2>DIGITAL <span>DRAGON</span></h2>
+                <small>WORKFORCE MANAGEMENT</small>
+            </div>
+
+            <p class="dd-menu-title">MAIN MENU</p>
+
+            <nav class="dd-navigation">
+
+                <a href="#" class="active" data-page="dashboard">
+                    ◈ Dashboard
+                </a>
+
+                <a href="#" data-page="employees">
+                    ♙ Employee Management
+                </a>
+
+                <a href="#" data-page="managers">
+                    ♟ Manager Management
+                </a>
+
+                <a href="#" data-page="tasks">
+                    ▣ Task Allocation
+                </a>
+
+                <a href="#" data-page="schedule">
+                    ▦ Schedule
+                </a>
+
+                <a href="#" data-page="risk">
+                    ◉ Risk Management
+                </a>
+
+                <a href="#" data-page="earnings">
+                    ₹ Earnings & Payroll
+                </a>
+
+                <a href="#" data-page="notifications">
+                    ♧ Notifications
+                </a>
+
+                <a href="#" data-page="reports">
+                    ▤ Reports
+                </a>
+
+                <a href="#" data-page="settings">
+                    ⚙ Settings
+                </a>
+
+            </nav>
+
+            <div class="dd-sidebar-bottom">
+                <p>ADMINISTRATOR</p>
+                <strong><?php echo esc_html(wp_get_current_user()->display_name); ?></strong>
+                <a href="<?php echo esc_url(wp_logout_url(home_url())); ?>">
+                    Logout
+                </a>
+            </div>
+
+        </aside>
+
+
+        <main class="dd-main">
+
+            <header class="dd-topbar">
+
+                <div>
+                    <h2 id="dd-page-title">Dashboard</h2>
+                    <p>Welcome back, <?php echo esc_html(wp_get_current_user()->display_name); ?></p>
+                </div>
+
+                <div class="dd-top-actions">
+                    <span>ADMIN / FOUNDER</span>
+                    <div class="dd-avatar">A</div>
+                </div>
+
+            </header>
+
+
+            <section class="dd-content">
+
+                <!-- DASHBOARD -->
+
+                <div class="dd-page active" id="page-dashboard">
+
+                    <div class="dd-welcome">
+                        <h2>Welcome to Digital Dragon</h2>
+                        <p>Manage your workforce and monitor productivity.</p>
+                    </div>
+
+                    <div class="dd-stat-grid">
+
+                        <div class="dd-stat-card">
+                            <p>Total Employees</p>
+                            <h2 id="dd-employees">0</h2>
+                        </div>
+
+                        <div class="dd-stat-card">
+                            <p>Total Managers</p>
+                            <h2 id="dd-managers">0</h2>
+                        </div>
+
+                        <div class="dd-stat-card">
+                            <p>Total Tasks</p>
+                            <h2 id="dd-total-tasks">0</h2>
+                        </div>
+
+                        <div class="dd-stat-card">
+                            <p>Completed Tasks</p>
+                            <h2 id="dd-completed">0</h2>
+                        </div>
+
+                        <div class="dd-stat-card">
+                            <p>Pending Tasks</p>
+                            <h2 id="dd-pending">0</h2>
+                        </div>
+
+                    </div>
+
+                    <div class="dd-panel">
+                        <h3>Quick Actions</h3>
+
+                        <div class="dd-quick-actions">
+                            <button data-open="employees">+ Add Employee</button>
+                            <button data-open="managers">+ Add Manager</button>
+                            <button data-open="tasks">+ Allocate Task</button>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- EMPLOYEES -->
+
+                <div class="dd-page" id="page-employees">
+
+                    <div class="dd-panel">
+
+                        <h2>Employee Management</h2>
+
+                        <form id="dd-employee-form">
+
+                            <input name="name" placeholder="Employee Full Name" required>
+
+                            <input name="email" type="email" placeholder="Email Address" required>
+
+                            <input name="password" type="password" minlength="12" placeholder="Initial Password" required>
+
+                            <input name="code" placeholder="Employee ID" required>
+
+                            <input name="rate" type="number" min="0" step="0.01" placeholder="Rate per deliverable" required>
+
+                            <button type="submit">Create Employee</button>
+
+                        </form>
+
+                        <div id="dd-employee-message"></div>
+
+                        <h3>Employee List</h3>
+
+                        <div class="dd-table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Rate</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dd-employee-list"></tbody>
+                            </table>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MANAGERS -->
+
+                <div class="dd-page" id="page-managers">
+
+                    <div class="dd-panel">
+
+                        <h2>Manager Management</h2>
+
+                        <form id="dd-manager-form">
+
+                            <input name="name" placeholder="Manager Full Name" required>
+
+                            <input name="email" type="email" placeholder="Email Address" required>
+
+                            <input name="password" type="password" minlength="12" placeholder="Initial Password" required>
+
+                            <input name="code" placeholder="Manager ID" required>
+
+                            <button type="submit">Create Manager</button>
+
+                        </form>
+
+                        <div id="dd-manager-message"></div>
+
+                        <h3>Manager List</h3>
+
+                        <div class="dd-table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dd-manager-list"></tbody>
+                            </table>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TASK ALLOCATION -->
+
+                <div class="dd-page" id="page-tasks">
+
+                    <div class="dd-panel">
+
+                        <h2>Task Allocation</h2>
+
+                        <form id="dd-task-form">
+
+                            <input name="task_title" placeholder="Task Title" required>
+
+                            <textarea name="instructions" placeholder="Task Instructions"></textarea>
+
+                            <label>Assign Employee / Intern</label>
+                            <select name="employee_id" id="dd-task-employee" required>
+                                <option value="">Select Employee</option>
+                            </select>
+
+                            <label>Assign Manager</label>
+                            <select name="manager_id" id="dd-task-manager">
+                                <option value="">Select Manager</option>
+                            </select>
+
+                            <input name="deliverable_count" type="number" min="1" placeholder="Number of Deliverables" required>
+
+                            <label>Task Date</label>
+                            <input name="task_date" type="date" required>
+
+                            <label>Deadline</label>
+                            <input name="deadline" type="date" required>
+
+                            <label>Time Slot</label>
+                            <select name="time_slot">
+                                <option value="morning">Morning</option>
+                                <option value="afternoon">Afternoon</option>
+                                <option value="evening">Evening</option>
+                            </select>
+
+                            <label>Priority</label>
+                            <select name="priority">
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+
+                            <input name="reference_link" type="url" placeholder="Reference / Google Drive Link">
+
+                            <button type="submit">Allocate Task</button>
+
+                        </form>
+
+                        <div id="dd-task-message"></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- REMAINING MODULE PLACEHOLDERS -->
+
+                <?php
+                $pages = [
+                    'schedule' => 'Schedule Management',
+                    'risk' => 'Risk Management',
+                    'earnings' => 'Earnings & Payroll',
+                    'notifications' => 'Notifications',
+                    'reports' => 'Reports',
+                    'settings' => 'Settings'
+                ];
+
+                foreach ($pages as $key => $title) :
+                ?>
+
+                    <div class="dd-page" id="page-<?php echo esc_attr($key); ?>">
+                        <div class="dd-panel">
+                            <h2><?php echo esc_html($title); ?></h2>
+                            <p>This module will be connected in the next development stage.</p>
+                        </div>
+                    </div>
+
+                <?php endforeach; ?>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <?php
+
+    return ob_get_clean();
+}
+
+add_shortcode(
+    'digital_dragon_admin',
+    'dd_admin_dashboard_shortcode'
+);
